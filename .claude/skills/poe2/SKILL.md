@@ -39,3 +39,28 @@ python3 p2f_cli.py shortest_passive_path '{"start":"魔巫","targets":["火之�
 3. 排序、算点、概率交给工具，不要自己心算。
 4. 回复里直接写准确的中文装备名/技能名，结论精炼，不要抄整张装备卡片。
 5. 多个独立查询可并行发出。
+
+## 算 DPS / 面板（可选：需要同级目录有 PoB2）
+
+用户给出 **POB2 构筑码或 XML**、想知道 DPS / 生命 / 抗性 / 有效血量时，用 PoB2 引擎真算，不要心算：
+
+```bash
+python3 pob/pob_bridge.py --doctor              # 先检查环境（PoB2 目录、luajit、luautf8）
+python3 pob/pob_bridge.py '<POB2 分享码>'        # 或传 XML 文件路径；--all 输出全部 600+ 项数值
+```
+
+输出 JSON：`class` / `ascendancy` / `level` / `main_skill` / `stats`（Life、EnergyShield、TotalDPS、各抗性、TotalEHP 等）。
+数值以 PoB2 为准；PoB2 没配置的部分（装备、配置页的怪物/Buff 开关）会按默认值算，回答时要说明。`--doctor` 报缺依赖时，把缺什么告诉用户，不要自己乱装。
+
+## 查 trade 价格（可选：需要 Chrome 扩展 + 本机桥接）
+
+预算相关问题（「这件多少钱」「预算 X 神圣能换什么」）用 trade 实际挂牌价，不要凭记忆报价。通过 `trade_agent/`（Chrome 扩展在用户**已登录**的 trade2 页面里执行，只读）：
+
+```bash
+python3 trade_agent/trade_cli.py status                       # 桥接与扩展是否在线；不在线就让用户按 trade_agent/README.md 启动
+python3 trade_agent/trade_cli.py data stats                   # 词缀 id 表，先用它把中文/英文词缀映射成 stat id
+python3 trade_agent/trade_cli.py search --league "<联盟>" --limit 10 '<query JSON>'
+```
+
+规则：低频使用（站点有限流），一次只查少数几件；只读，不做密语/购买；返回里 `price` 是挂牌价，注意 `seller_online` 与 `indexed`（挂牌时间）；把价格与 PoB2 增量（`pob/pob_bridge.py`）合起来做「性价比」时，说明价格是查询时刻的快照。
+

@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "P2F Trade Agent",
+  "version": "0.1.0",
+  "description": "让本机的 Claude Code / P2F 通过你已登录的 PoE2 trade 页面做只读查价。",
+  "permissions": ["storage", "alarms", "tabs"],
+  "host_permissions": ["http://127.0.0.1:8766/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.pathofexile.com/trade2/*", "https://poe.game.qq.com/trade2/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html"
+}
