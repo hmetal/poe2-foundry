@@ -64,6 +64,19 @@ echo '{"keywords":["暴击"]}' | python3 p2f_cli.py search_mods -   # 参数从 
 
 「＋ 自定义服务商」：Base URL `https://api.anthropic.com/v1`，Model 如 `claude-sonnet-5-5`，填入你的 API Key。
 
+## D. 联动 Path of Building PoE2（实验性）
+
+P2F 自己没有伤害计算引擎；如果本机同级目录有 [PathOfBuilding-PoE2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2)，可以用它的无界面模式当计算器：
+
+```bash
+python3 pob/pob_bridge.py --doctor        # 检查环境
+python3 pob/pob_bridge.py '<POB2 分享码>'  # 或 XML 文件路径；--all 输出全部数值
+```
+
+依赖：`brew install luajit luarocks`，再 `luarocks --lua-dir=$(brew --prefix luajit) --lua-version=5.1 --tree ~/.luarocks-p2f install luautf8`；PoB2 目录可用 `POB2_DIR` 指定。输出 Life / ES / TotalDPS / 抗性 / EHP 等，Claude Code skill 会在用户给出构筑码时自动使用。
+
+限制：只做「构筑 → 数值」；还不能把 P2F 的图鉴数据（词缀、暗金）写入 PoB2 做 what-if。
+
 ## 常见问题
 
 - **skill 没出现**：skill 在会话启动时加载，新增后需重启 `claude`，并确认在仓库根目录。
