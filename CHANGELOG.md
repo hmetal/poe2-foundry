@@ -2,6 +2,13 @@
 
 本文档记录 **P2F（PoE2 Foundry）** 的每次功能迭代与数据更新。
 
+## [Unreleased]
+
+### 新增
+- **Claude Code skill**：`.claude/skills/poe2` + 命令行入口 `p2f_cli.py`。在仓库目录启动 Claude Code 即可直接问 PoE2 问题，Claude 通过 `dispatch_tool` 查本地离线库作答，无需 API Key、无需启动网页。
+- **`claude-cli` 模型后端**（`claude_cli.py`）：Base URL 填 `claude-cli` 即可让网页端经本机 `claude -p` 调用 Claude，API Key 留空；单 Agent 与多专家模式均可用。
+- 新增 `CLAUDE_USAGE.md` 使用文档与 `tests/test_claude_cli.py`（9 例）。
+
 ## [0.1.2] - 2026-12-09
 
 天赋规划器（参考 [poe2db passive-skill-tree](https://poe2db.tw/cn/passive-skill-tree/)）+ 技能页全量列表与标签筛选 + 工程地基（回归测试 + 启动健壮性 + 传输体积 + 数据自检）。

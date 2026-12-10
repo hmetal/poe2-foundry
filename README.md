@@ -157,6 +157,11 @@ python3 shortcut.py
 >
 > **自定义模型 & 多服务商隔离**：主模型和 Fast Model 均支持**直接手动输入任意模型名**（或点击「拉取接口可用模型」自动获取）。DeepSeek / 通义千问 / 硅基流动 / OpenAI 各自独立保存自己的 Key，切换服务商会自动切换对应的 Key；如需接入第三方中转站、Kimi、Ollama 等其他服务，点 **＋ 自定义服务商** 填写名称、Base URL、默认模型与 Key 并测试连接即可。
 
+> **Claude Code 用户（无需 API Key）**：
+> - **在 Claude Code 会话里直接问**：在本仓库目录启动 `claude`，仓库自带 skill（`.claude/skills/poe2`）会让 Claude 通过 `python3 p2f_cli.py <工具> '<JSON>'` 查本地离线库后作答，不需要网页服务。
+> - **让网页端用你的 Claude 登录态**：设置中心「＋ 自定义服务商」，Base URL 填 `claude-cli`，Model 填 `sonnet` / `opus` / `haiku`，API Key 留空（会调用本机 `claude -p`；多专家模式并发多个进程，更慢也更耗额度）。
+> - 详见 [CLAUDE_USAGE.md](CLAUDE_USAGE.md)。
+
 > **提示**：如果你使用带深度思考的推理模型（如 `deepseek-v4-pro` / `deepseek-reasoner`），P2F 已默认解除小 `max_tokens` 截断限制，并通过提示词控制简洁/详细输出，避免推理链占满额度导致空回复。
 
 ---
