@@ -38,6 +38,7 @@ from agent_demo import (
     save_runtime_settings,
     shrink_messages_to_budget,
 )
+from claude_cli import CLAUDE_CLI_MODELS, is_claude_cli
 from multi_agent import run_multi_agent
 from shortcut import create_desktop_shortcut
 from updater import apply_update, check_for_update, get_local_version
@@ -673,6 +674,8 @@ class Handler(BaseHTTPRequestHandler):
             fast_model = (body.get("fast_model") or "").strip()
             concise = body.get("concise", True) is not False
             user_messages = body.get("messages") or []
+            if not api_key and is_claude_cli(base_url):
+                api_key = "claude-cli"  # 走本机 Claude Code，无需 Key
             if not api_key:
                 self._send_json({"error": "请先在左下角「⚙ API 设置」填入 API Key（或在 .env 中配置 API_KEY）"}, 400)
                 return
@@ -717,6 +720,9 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/api/models":
             api_key = (body.get("api_key") or "").strip() or os.environ.get("API_KEY") or os.environ.get("OPENAI_API_KEY", "")
             base_url = (body.get("base_url") or "").strip() or os.environ.get("BASE_URL", "https://api.deepseek.com/v1")
+            if is_claude_cli(base_url):
+                self._send_json({"models": CLAUDE_CLI_MODELS})
+                return
             if not api_key:
                 self._send_json({"error": "请先填入 API Key 再拉取模型列表"}, 400)
                 return

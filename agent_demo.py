@@ -24,6 +24,8 @@ import urllib.request
 from collections import defaultdict, deque
 from pathlib import Path
 
+from claude_cli import call_claude_cli, is_claude_cli
+
 ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "output" / "poe2_mods.jsonl"
 UNIQUES_PATH = ROOT / "output" / "uniques" / "poe2_uniques.jsonl"
@@ -2116,12 +2118,14 @@ def call_chat_api(
     url = base_url.rstrip("/") + "/chat/completions"
     rs = load_runtime_settings()
     temp = rs["temperature"] if temperature is None else temperature
+    if timeout is None:
+        timeout = rs["request_timeout_sec"]
+    if is_claude_cli(base_url):
+        return call_claude_cli(model, messages, tools, tool_choice, timeout)
     if max_tokens is None:
         # 0 = 不下发 max_tokens。注意 deepseek-v4-pro 这类推理模型的思考 token 也计入
         # max_tokens，填小了正文会直接是空的，所以默认交给服务商。
         max_tokens = rs["max_output_tokens"] or None
-    if timeout is None:
-        timeout = rs["request_timeout_sec"]
     payload = {
         "model": model,
         "messages": messages,
